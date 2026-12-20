@@ -1,270 +1,158 @@
 /*=========================================
-    PRELOADER
+    THEME: follows the system setting until the visitor picks one
 =========================================*/
 
-window.addEventListener("load", () => {
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-    const preloader = document.getElementById("preloader");
-
-    preloader.style.opacity = "0";
-
-    setTimeout(() => {
-
-        preloader.style.display = "none";
-
-    }, 500);
-
-});
-
-/*=========================================
-    TYPING EFFECT
-=========================================*/
-
-const typing = document.getElementById("typing");
-
-const words = [
-
-    "BS AI Student",
-
-    "Python Developer",
-
-    "AI Enthusiast",
-
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-
-    const currentWord = words[wordIndex];
-
-    if (!deleting) {
-
-        typing.textContent = currentWord.substring(0, charIndex++);
-
-        if (charIndex > currentWord.length) {
-
-            deleting = true;
-
-            setTimeout(typeEffect, 1500);
-
-            return;
-
-        }
-
-    }
-
-    else {
-
-        typing.textContent = currentWord.substring(0, charIndex--);
-
-        if (charIndex < 0) {
-
-            deleting = false;
-
-            wordIndex++;
-
-            if (wordIndex >= words.length)
-                wordIndex = 0;
-
-        }
-
-    }
-
-    setTimeout(typeEffect, deleting ? 50 : 100);
-
+function savedTheme() {
+    try {
+        const t = localStorage.getItem("theme");
+        return t === "dark" || t === "light" ? t : null;
+    } catch (e) { return null; }
 }
 
-typeEffect();
+function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeToggle.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#14122B" : "#F4F2FD");
+}
+
+themeToggle.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", next); } catch (e) { }
+    applyTheme(next);
+});
+
+/* If the visitor never chose, keep following their system when it changes */
+systemDark.addEventListener("change", e => {
+    if (!savedTheme()) applyTheme(e.matches ? "dark" : "light");
+});
+
+applyTheme(root.getAttribute("data-theme") || "light");
 
 /*=========================================
     MOBILE MENU
 =========================================*/
 
-const menuBtn = document.querySelector(".menu-btn");
+const menuBtn = document.getElementById("menu-btn");
+const nav = document.getElementById("nav");
 
-const navLinks = document.querySelector(".nav-links");
+function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
 
-menuBtn.addEventListener("click", () => {
-
-    navLinks.classList.toggle("active");
-
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("active");
-
-    });
-
-});
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 /*=========================================
     SCROLL REVEAL
 =========================================*/
 
-const sections = document.querySelectorAll(".section");
+const reveals = document.querySelectorAll(".reveal");
 
-function revealSections() {
-
-    sections.forEach(section => {
-
-        const top = section.getBoundingClientRect().top;
-
-        if (top < window.innerHeight - 120) {
-
-            section.classList.add("show");
-
-        }
-
-    });
-
+if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+} else {
+    reveals.forEach(el => el.classList.add("show"));
 }
 
-window.addEventListener("scroll", revealSections);
-
-revealSections();
-
 /*=========================================
-    IMAGE MODAL
+    CERTIFICATE PREVIEW MODAL
 =========================================*/
 
 const modal = document.getElementById("imageModal");
-
 const modalImage = document.getElementById("modalImage");
+const modalCaption = document.getElementById("modalCaption");
+const closeBtn = modal.querySelector(".close-modal");
+let lastFocus = null;
 
-const closeModal = document.querySelector(".close-modal");
+function openModal(btn) {
+    lastFocus = btn;
+    modalImage.src = btn.dataset.image;
+    modalImage.alt = btn.dataset.title || "Certificate";
+    modalCaption.textContent = btn.dataset.title || "";
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+}
 
-document.querySelectorAll(".view-image").forEach(button => {
+function closeModal() {
+    modal.hidden = true;
+    modalImage.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+}
 
-    button.addEventListener("click", () => {
-
-        modal.style.display = "flex";
-
-        modalImage.src = button.dataset.image;
-
-    });
-
+document.querySelectorAll(".view-image").forEach(btn => {
+    btn.addEventListener("click", () => openModal(btn));
 });
 
-closeModal.addEventListener("click", () => {
+closeBtn.addEventListener("click", closeModal);
 
-    modal.style.display = "none";
-
+modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
 });
 
-modal.addEventListener("click", (e) => {
-
-    if (e.target === modal) {
-
-        modal.style.display = "none";
-
-    }
-
-});
-
-/*=========================================
-    BACK TO TOP
-=========================================*/
-
-const backToTop = document.getElementById("backToTop");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 400) {
-
-        backToTop.style.display = "block";
-
-    }
-
-    else {
-
-        backToTop.style.display = "none";
-
-    }
-
-});
-
-backToTop.addEventListener("click", () => {
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
 });
 
 /*=========================================
-    SCROLL PROGRESS BAR
+    SCROLL: progress bar, back-to-top, active link
 =========================================*/
 
 const progressBar = document.getElementById("progressBar");
+const backToTop = document.getElementById("backToTop");
+const navLinks = document.querySelectorAll(".nav-links a");
+const sectionIds = [...navLinks].map(a => a.getAttribute("href").slice(1));
+const sectionEls = sectionIds.map(id => document.getElementById(id));
 
-window.addEventListener("scroll", () => {
+let ticking = false;
 
-    const scroll = document.documentElement.scrollTop;
+function onScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    progressBar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
 
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-
-    const progress = (scroll / height) * 100;
-
-    progressBar.style.width = progress + "%";
-
-});
-
-/*=========================================
-    ACTIVE NAV LINK
-=========================================*/
-
-const navItems = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
 
     let current = "";
-
-    document.querySelectorAll("section").forEach(section => {
-
-        const sectionTop = section.offsetTop - 120;
-
-        if (pageYOffset >= sectionTop) {
-
-            current = section.getAttribute("id");
-
-        }
-
+    sectionEls.forEach(sec => {
+        if (sec && sec.getBoundingClientRect().top <= 140) current = sec.id;
+    });
+    navLinks.forEach(a => {
+        const on = a.getAttribute("href") === "#" + current;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
     });
 
-    navItems.forEach(link => {
+    ticking = false;
+}
 
-        link.classList.remove("active");
+window.addEventListener("scroll", () => {
+    if (!ticking) {
+        requestAnimationFrame(onScroll);
+        ticking = true;
+    }
+}, { passive: true });
 
-        if (link.getAttribute("href") === "#" + current) {
+onScroll();
 
-            link.classList.add("active");
-
-        }
-
-    });
-
+backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-/*=========================================
-    DARK / LIGHT MODE
-=========================================*/
-
-const themeToggle = document.getElementById("theme-toggle");
-
-themeToggle.addEventListener("click", function () {
-
-    document.body.classList.toggle("light-mode");
-
-});
-
-

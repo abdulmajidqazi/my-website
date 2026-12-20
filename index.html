@@ -2,876 +2,429 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Abdul Majid Qazi</title>
-
+    <title>Abdul Majid Qazi — AI Student &amp; Python Developer</title>
     <meta name="description"
-        content="Official portfolio of Abdul Majid Qazi - BS AI Student, Python Developer, and AI Enthusiast.">
+        content="Portfolio of Abdul Majid Qazi - BS AI student, Python developer, and AI enthusiast.">
+    <meta name="theme-color" content="#F4F2FD">
 
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-    <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"> 
-
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script>
+        /* Pick the theme before first paint: saved choice, otherwise the visitor's system setting */
+        (function () {
+            var r = document.documentElement, t = null;
+            r.classList.add("js");
+            try { t = localStorage.getItem("theme"); } catch (e) { }
+            if (t !== "dark" && t !== "light") {
+                t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            r.setAttribute("data-theme", t);
+        })();
+    </script>
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
-
 </head>
 
 <body>
 
-    <!--================ PRELOADER ================-->
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="progressBar" aria-hidden="true"></div>
 
-    <div id="preloader">
+    <!--================ HEADER ================-->
+    <header class="site-header">
+        <div class="bar">
+            <a href="#home" class="logo" aria-label="Abdul Majid Qazi — home">AMQ<span>.</span></a>
 
-        <div class="loader"></div>
+            <nav id="nav" aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="#projects"><span class="n">01</span>Projects</a></li>
+                    <li><a href="#about"><span class="n">02</span>About</a></li>
+                    <li><a href="#education"><span class="n">03</span>Education</a></li>
+                    <li><a href="#certificates"><span class="n">04</span>Certificates</a></li>
+                    <li><a href="#contact"><span class="n">05</span>Contact</a></li>
+                </ul>
+            </nav>
 
-    </div>
-
-    <!--================ NAVBAR ================-->
-
-    <header>
-
-    <nav class="navbar">
-
-        <a href="#" class="logo">
-            Abdul Majid Qazi
-        </a>
-
-        <ul class="nav-links">
-
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#certificates">Certificates</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#contact">Contact</a></li>
-
-        </ul>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-            <i class="fas fa-sun"></i>
-        </button>
-
-        <div class="menu-btn">
-
-            <i class="fas fa-bars"></i>
-
-        </div>
-
-    </nav>
-
-</header>
-
-
-    <!--================ HERO ================-->
-
-    <section class="hero" id="home">
-
-        <div class="hero-content">
-
-            <h3>Hello, I'm</h3>
-
-            <h1>Abdul Majid Qazi</h1>
-
-            <h2>
-
-                <span id="typing"></span>
-
-            </h2>
-
-            <p>
-
-                BS AI 2nd semester student at the University of Balochistan
-                with a strong passion for programming, machine learning,
-                and artificial intelligence.
-
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#projects" class="btn">
-
-                    View Projects
-
-                </a>
-
-                <a href="#contact" class="btn btn-outline">
-
-                    Contact Me
-
-                </a>
-
+            <div class="bar-actions">
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme">
+                    <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                    </svg>
+                    <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                    </svg>
+                </button>
+                <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="nav">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 8h16M4 16h16" />
+                    </svg>
+                </button>
             </div>
-
         </div>
+    </header>
 
-        <div class="hero-image">
+    <main id="main">
 
-            <img src="main-picture.jpeg" alt="Abdul Majid Qazi">
+        <!--================ HERO ================-->
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <p class="eyebrow">BS Artificial Intelligence · University of Balochistan</p>
 
-        </div>
+                <h1>
+                    <span class="line">Abdul</span>
+                    <span class="line"><em>Majid</em> Qazi</span>
+                </h1>
 
-    </section>
-
-    <!--================ ABOUT ================-->
-
-    <section id="about" class="section">
-
-        <h2 class="section-title">
-
-            About Me
-
-        </h2>
-
-        <div class="about-container">
-
-            <p>
-
-                I'm Abdul Majid Qazi, a BS AI 2nd semester student at the
-                University of Balochistan with a strong passion for programming,
-                machine learning, and artificial intelligence.
-
-                I enjoy building practical projects, continuously learning
-                new technologies, and improving my skills through hands-on experience.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!--================ SKILLS ================-->
-
-    <section id="skills" class="section">
-
-        <h2 class="section-title">
-
-            Skills
-
-        </h2>
-
-        <div class="skills-grid">
-
-    <!-- Python -->
-
-    <div class="skill-card">
-
-        <img src="python.png"
-            alt="Python"
-            class="skill-icon">
-
-        <h3>Python</h3>
-
-    </div>
-
-    <!-- C++ -->
-
-    <div class="skill-card">
-
-        <img src="cpp.png"
-            alt="C++"
-            class="skill-icon">
-
-        <h3>C++</h3>
-
-    </div>
-
-    <!-- HTML -->
-
-    <div class="skill-card">
-
-        <img src="html.png"
-            alt="HTML"
-            class="skill-icon">
-
-        <h3>HTML</h3>
-
-    </div>
-
-    <!-- WordPress -->
-
-    <div class="skill-card">
-
-        <img src="wordpress.png"
-            alt="WordPress"
-            class="skill-icon">
-
-        <h3>WordPress</h3>
-
-    </div>
-
-</div>
-
-    </section>
-
-    <!--================ EDUCATION ================-->
-
-    <section id="education" class="section">
-
-        <h2 class="section-title">
-
-            Education
-
-        </h2>
-
-        <div class="timeline">
-
-            <div class="timeline-item">
-
-                <h3>
-
-                    BS Artificial Intelligence
-
-                </h3>
-
-                <p>
-
-                    University of Balochistan, Quetta
-
+                <p class="lead">
+                    Python developer and AI enthusiast. I learn by building small,
+                    practical projects — chatbots, calculators, websites — and I'm always
+                    adding to the toolbox.
                 </p>
 
-                <span>
-
-                    Currently Pursuing
-
-                </span>
-
-            </div>
-
-            <div class="timeline-item">
-
-                <h3>
-
-                    Intermediate in Computer Science (ICS)
-
-                </h3>
-
-                <p>
-
-                    General M. Musa Government Postgraduate College Quetta
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!--================ PROJECTS ================-->
-
-    <section id="projects" class="section">
-
-        <h2 class="section-title">
-
-            Featured Projects
-
-        </h2>
-
-        <!-- Project 1 -->
-        <div class="project-card">
-
-            <div class="project-images">
-
-                <img src="python-chatbot-output.png" alt="Python AI ChatBot Output">
-                
-            </div>
-
-            <div class="project-info">
-
-                <h3>
-
-                    Python AI ChatBot
-
-                </h3>
-
-                <p>
-
-                    Simple Python AI ChatBot Using Ollama & Llama 3.2
-
-                </p>
-
-                <a
-                    href="https://github.com/abdulmajidqazi/python-chatbot"
-                    target="_blank"
-                    class="btn">
-
-                    GitHub Repository
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-        
-        <!-- Project 2 -->
-        <div class="project-card">
-
-            <div class="project-images">
-
-                <img src="calculator-output.png" alt="Python Calculator Output">
-
-            </div>
-
-            <div class="project-info">
-
-                <h3>
-
-                    Python Calculator
-
-                </h3>
-
-                <p>
-
-                    A simple calculator developed in Python
-                    capable of performing basic arithmetic operations.
-
-                </p>
-
-                <a
-                    href="https://github.com/abdulmajidqazi/Calculator"
-                    target="_blank"
-                    class="btn">
-
-                    GitHub Repository
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card">
-
-            <div class="project-images">
-
-                <img src="cpp-cal-output.png" alt="C++ Calculator Output">
-                
-            </div>
-
-            <div class="project-info">
-
-                <h3>
-
-                    C++ Calculator
-
-                </h3>
-
-                <p>
-
-                    A simple console-based calculator in C++ that performs basic arithmetic operations.
-
-                </p>
-
-                <a
-                    href="https://github.com/abdulmajidqazi/cpp-calculator"
-                    target="_blank"
-                    class="btn">
-
-                    GitHub Repository
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!--================ CERTIFICATES ================-->
-
-    <section id="certificates" class="section">
-
-        <h2 class="section-title">
-
-            Certificates
-
-        </h2>
-
-        <div class="certificate-grid">
-
-            <!-- Kaggle -->
-
-            <div class="certificate-card">
-
-                <img src="kaggle-intro.png"
-                     alt="Kaggle Intro to Programming Certificate">
-
-                <div class="certificate-content">
-
-                    <h3>Intro to Programming</h3>
-
-                    <p>Kaggle</p>
-
-                    <span>May 23, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="kaggle-intro.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.kaggle.com/learn/certification/abdulmajidqazi/intro-to-programming"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- HP LIFE AI -->
-
-            <div class="certificate-card">
-
-                <img src="hp-ai.png"
-                     alt="HP LIFE AI for Beginners Certificate">
-
-                <div class="certificate-content">
-
-                    <h3>AI for Beginners</h3>
-
-                    <p>HP LIFE</p>
-
-                    <span>May 26, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="hp-ai.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.life-global.org/certificate/2bf3c50a-a956-4362-8978-84f0b3f41568"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-             <!-- HP LIFE Data Science -->
-
-            <div class="certificate-card">
-
-                <img src="hp-datascience.png"
-                     alt="HP LIFE Data Science & Analytics Certificate">
-
-                <div class="certificate-content">
-
-                    <h3>Data Science & Analytics</h3>
-
-                    <p>HP LIFE</p>
-
-                    <span>May 27, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="hp-datascience.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.life-global.org/certificate/c68c4757-6ad6-4ac3-96b3-1a1773ae2c4a"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Coursera -->
-
-            <div class="certificate-card">
-
-                <img src="coursera-wordpress.png"
-                     alt="Coursera Build a Free Website with WordPress Certificate">
-
-                <div class="certificate-content">
-
-                    <h3>Build a Free Website with WordPress</h3>
-
-                    <p>Coursera</p>
-
-                    <span>July 15, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="coursera-wordpress.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://coursera.org/verify/QBHCFXVVLVB9"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-             <!-- Microsoft Azure -->
-
-    <div class="certificate-card">
-
-                <img src="microsoft-azure.png"
-                     alt="Microsoft build a computer vision app with Azure Cognitive Services Certificate">
-
-                <div class="certificate-content">
-
-                    <h3>Build a computer vision app with Azure Cognitive Services</h3>
-
-                    <p>Microsoft</p>
-
-                    <span>August 1, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="microsoft-azure.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.coursera.org/account/accomplishments/certificate/Q4NX5A7GJYIC"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-              <!-- Canva -->
-
-            <div class="certificate-card">
-
-                <img src="canva-graphic-design.png"
-                     alt="Canva Graphic Design Essentials Certificate">
-
-                <div class="certificate-content">
-
-                    <h3>Graphic Design Essentials</h3>
-
-                    <p>Canva</p>
-
-                    <span>August 14, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="canva-graphic-design.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.canva.com/design-school/certification-award/50091bad-30eb-4125-9fff-5c94d5f966da?referrer=achievements"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-             <!-- DataCamp DSA -->
-
-            <div class="certificate-card">
-
-                <img src="dsa-datacamp.png"
-                     alt="Data Structures and Algorithms in Python DataCamp Statement of Accomplishment">
-
-                <div class="certificate-content">
-
-                    <h3>Data Structures and Algorithms in Python</h3>
-
-                    <p>DataCamp</p>
-
-                    <span>August 30, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="dsa-datacamp.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/b2535007d60c5163c63e0c35bd5a7b164e5e19c0?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-              <!-- DataCamp Intermediate Python for Developers -->
-
-            <div class="certificate-card">
-
-                <img src="inter_python_for_dev_datacamp.png"
-                     alt="Intermediate Python for Developers DataCamp Statement of Accomplishment">
-
-                <div class="certificate-content">
-
-                    <h3>Intermediate Python for Developers</h3>
-
-                    <p>DataCamp</p>
-
-                    <span>August 30, 2026</span>
-
-                    <div class="certificate-buttons">
-
-                        <button
-                            class="btn view-image"
-                            data-image="inter_python_for_dev_datacamp.png">
-
-                            View
-
-                        </button>
-
-                        <a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/646ed84254513b1b47d6aaf648f968e492b247f5?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa"
-                            target="_blank"
-                            class="btn btn-outline">
-
-                            Verify
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!--================ ACHIEVEMENTS ================-->
-
-    <section id="achievements" class="section">
-
-        <h2 class="section-title">
-
-            Microsoft Learn Achievement
-
-        </h2>
-
-        <div class="achievement-card">
-
-            <img src="microsoft-learn.png">
-
-            <div class="achievement-content">
-
-                <h3>
-
-                    Introduction to machine learning concepts
-
-                </h3>
-
-                <p>
-
-                    Microsoft Learn
-
-                </p>
-
-                <span>
-
-                    June 21, 2026
-
-                </span>
-
-                <div class="certificate-buttons">
-
-                    <button
-                        class="btn view-image"
-                        data-image="microsoft-learn.png">
-
-                        View
-
-                    </button>
-
-                    <a href="https://learn.microsoft.com/api/achievements/share/en-us/AbdulMajidQazi/BU9TTAFD?sharingId=995265B2A362BA8F"
-                        target="_blank"
-                        class="btn btn-outline">
-
-                        Verify Achievement
-
+                <div class="cta">
+                    <a href="#projects" class="btn btn-solid">See my projects
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
                     </a>
-
+                    <a href="https://github.com/abdulmajidqazi" target="_blank" rel="noopener"
+                        class="btn btn-line">GitHub</a>
                 </div>
-
             </div>
 
-        </div>
+            <figure class="portrait">
+                <div class="portrait-frame">
+                    <img src="main-picture.jpeg" alt="Portrait of Abdul Majid Qazi" width="413" height="531">
+                </div>
+            </figure>
+        </section>
 
-    </section>
+        <!--================ PROJECTS ================-->
+        <section id="projects" class="section reveal">
+            <header class="section-head">
+                <span class="num">01</span>
+                <h2>Selected projects</h2>
+            </header>
 
-    <!--================ CONTACT ================-->
+            <div class="bento">
 
-    <section id="contact" class="section">
+                <article class="tile tile-feature">
+                    <div class="shot shot-wide">
+                        <img src="python-chatbot-output.png" alt="Python AI chatbot running in a terminal"
+                            loading="lazy">
+                    </div>
+                    <div class="tile-body">
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>Ollama</li>
+                            <li>Llama 3.2</li>
+                        </ul>
+                        <h3>Python AI ChatBot</h3>
+                        <p>A simple chatbot that talks to a local Llama 3.2 model through Ollama — an
+                            AI assistant running on my own machine.</p>
+                        <a class="arrow-link" href="https://github.com/abdulmajidqazi/python-chatbot"
+                            target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
 
-        <h2 class="section-title">
+                <article class="tile">
+                    <div class="shot shot-small">
+                        <img src="calculator-output.png" alt="Python calculator output" loading="lazy">
+                    </div>
+                    <div class="tile-body">
+                        <ul class="tags">
+                            <li>Python</li>
+                        </ul>
+                        <h3>Python Calculator</h3>
+                        <p>A calculator that handles the basic arithmetic operations.</p>
+                        <a class="arrow-link" href="https://github.com/abdulmajidqazi/Calculator" target="_blank"
+                            rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
 
-            Contact
+                <article class="tile">
+                    <div class="shot shot-small">
+                        <img src="cpp-cal-output.png" alt="C++ calculator console output" loading="lazy">
+                    </div>
+                    <div class="tile-body">
+                        <ul class="tags">
+                            <li>C++</li>
+                            <li>Console</li>
+                        </ul>
+                        <h3>C++ Calculator</h3>
+                        <p>A console-based calculator in C++ that performs basic arithmetic operations.</p>
+                        <a class="arrow-link" href="https://github.com/abdulmajidqazi/cpp-calculator"
+                            target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
 
-        </h2>
+            </div>
+        </section>
 
-        <div class="contact-container">
+        <!--================ ABOUT + SKILLS ================-->
+        <section id="about" class="section reveal">
+            <header class="section-head">
+                <span class="num">02</span>
+                <h2>About me</h2>
+            </header>
 
-            <a href="https://github.com/abdulmajidqazi"
-                target="_blank"
-                class="contact-card">
+            <div class="about-grid">
+                <p class="statement">
+                    I'm a second-semester AI student who enjoys turning ideas into
+                    <em>working code</em> — and learning a new tool every time a project asks for one.
+                </p>
 
-                <i class="fab fa-github"></i>
+                <div class="about-copy">
+                    <p>
+                        I'm Abdul Majid Qazi, studying BS Artificial Intelligence at the University of
+                        Balochistan, with a strong passion for programming, machine learning and AI.
+                    </p>
+                    <p>
+                        I enjoy building practical projects, picking up new technologies, and improving
+                        my skills through hands-on experience.
+                    </p>
 
-                <span>GitHub</span>
+                    <h3 class="mini-title">Toolbox</h3>
+                    <ul class="skills">
+                        <li><img src="python.png" alt="" width="40" height="40" loading="lazy">Python</li>
+                        <li><img src="cpp.png" alt="" width="40" height="40" loading="lazy">C++</li>
+                        <li><img src="html.png" alt="" width="40" height="40" loading="lazy">HTML</li>
+                        <li><img src="css.png" alt="" width="40" height="40" loading="lazy">CSS</li>
+                        <li><img src="javascript.png" alt="" width="40" height="40" loading="lazy">JavaScript</li>
+                        <li><img src="wordpress.png" alt="" width="40" height="40" loading="lazy">WordPress</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-            </a>
+        <!--================ EDUCATION ================-->
+        <section id="education" class="section reveal">
+            <header class="section-head">
+                <span class="num">03</span>
+                <h2>Education</h2>
+            </header>
 
-            <a href="https://www.linkedin.com/in/abdulmajidqazi/"
-                target="_blank"
-                class="contact-card">
+            <ol class="edu">
+                <li>
+                    <span class="when">Now</span>
+                    <div>
+                        <h3>BS Artificial Intelligence</h3>
+                        <p>University of Balochistan, Quetta</p>
+                    </div>
+                    <span class="pill">In progress</span>
+                </li>
+                <li>
+                    <span class="when">Before</span>
+                    <div>
+                        <h3>Intermediate in Computer Science (ICS)</h3>
+                        <p>General M. Musa Government Postgraduate College, Quetta</p>
+                    </div>
+                    <span class="pill pill-muted">Completed</span>
+                </li>
+            </ol>
+        </section>
 
-                <i class="fab fa-linkedin"></i>
+        <!--================ CERTIFICATES ================-->
+        <section id="certificates" class="section reveal">
+            <header class="section-head">
+                <span class="num">04</span>
+                <h2>Certificates &amp; achievements</h2>
+            </header>
 
-                <span>LinkedIn</span>
+            <ul class="certs">
 
-            </a>
+                <li>
+                    <time datetime="2026-08-30">Aug 30, 2026</time>
+                    <div class="c-main">
+                        <h3>Intermediate Python for Developers</h3>
+                        <p>DataCamp</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="inter_python_for_dev_datacamp.png"
+                            data-title="Intermediate Python for Developers — DataCamp">View</button>
+                        <a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/646ed84254513b1b47d6aaf648f968e492b247f5?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-        </div>
+                <li>
+                    <time datetime="2026-08-30">Aug 30, 2026</time>
+                    <div class="c-main">
+                        <h3>Data Structures and Algorithms in Python</h3>
+                        <p>DataCamp</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="dsa-datacamp.png"
+                            data-title="Data Structures and Algorithms in Python — DataCamp">View</button>
+                        <a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/b2535007d60c5163c63e0c35bd5a7b164e5e19c0?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-    </section>
+                <li>
+                    <time datetime="2026-08-14">Aug 14, 2026</time>
+                    <div class="c-main">
+                        <h3>Graphic Design Essentials</h3>
+                        <p>Canva</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="canva-graphic-design.png"
+                            data-title="Graphic Design Essentials — Canva">View</button>
+                        <a href="https://www.canva.com/design-school/certification-award/50091bad-30eb-4125-9fff-5c94d5f966da?referrer=achievements"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-    <!--================ FOOTER ================-->
+                <li>
+                    <time datetime="2026-08-01">Aug 1, 2026</time>
+                    <div class="c-main">
+                        <h3>Build a computer vision app with Azure Cognitive Services</h3>
+                        <p>Microsoft</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="microsoft-azure.png"
+                            data-title="Computer vision app with Azure Cognitive Services — Microsoft">View</button>
+                        <a href="https://www.coursera.org/account/accomplishments/certificate/Q4NX5A7GJYIC"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-    <footer>
+                <li>
+                    <time datetime="2026-07-15">Jul 15, 2026</time>
+                    <div class="c-main">
+                        <h3>Build a Free Website with WordPress</h3>
+                        <p>Coursera</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="coursera-wordpress.png"
+                            data-title="Build a Free Website with WordPress — Coursera">View</button>
+                        <a href="https://coursera.org/verify/QBHCFXVVLVB9" target="_blank"
+                            rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-        <h3>
+                <li>
+                    <time datetime="2026-06-21">Jun 21, 2026</time>
+                    <div class="c-main">
+                        <h3>Introduction to machine learning concepts</h3>
+                        <p>Microsoft Learn <span class="badge">Achievement</span></p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="microsoft-learn.png"
+                            data-title="Introduction to machine learning concepts — Microsoft Learn">View</button>
+                        <a href="https://learn.microsoft.com/api/achievements/share/en-us/AbdulMajidQazi/BU9TTAFD?sharingId=995265B2A362BA8F"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-            Abdul Majid Qazi
+                <li>
+                    <time datetime="2026-05-27">May 27, 2026</time>
+                    <div class="c-main">
+                        <h3>Data Science &amp; Analytics</h3>
+                        <p>HP LIFE</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="hp-datascience.png"
+                            data-title="Data Science &amp; Analytics — HP LIFE">View</button>
+                        <a href="https://www.life-global.org/certificate/c68c4757-6ad6-4ac3-96b3-1a1773ae2c4a"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-        </h3>
+                <li>
+                    <time datetime="2026-05-26">May 26, 2026</time>
+                    <div class="c-main">
+                        <h3>AI for Beginners</h3>
+                        <p>HP LIFE</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="hp-ai.png"
+                            data-title="AI for Beginners — HP LIFE">View</button>
+                        <a href="https://www.life-global.org/certificate/2bf3c50a-a956-4362-8978-84f0b3f41568"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-        <p>
+                <li>
+                    <time datetime="2026-05-23">May 23, 2026</time>
+                    <div class="c-main">
+                        <h3>Intro to Programming</h3>
+                        <p>Kaggle</p>
+                    </div>
+                    <div class="c-actions">
+                        <button type="button" class="view-image" data-image="kaggle-intro.png"
+                            data-title="Intro to Programming — Kaggle">View</button>
+                        <a href="https://www.kaggle.com/learn/certification/abdulmajidqazi/intro-to-programming"
+                            target="_blank" rel="noopener">Verify ↗</a>
+                    </div>
+                </li>
 
-            BS AI Student • Python Developer • AI Enthusiast
+            </ul>
+        </section>
 
-        </p>
+        <!--================ CONTACT ================-->
+        <section id="contact" class="section reveal contact">
+            <header class="section-head">
+                <span class="num">05</span>
+                <h2>Contact</h2>
+            </header>
 
-        <p>
+            <p class="contact-big">Let's <em>connect</em>.</p>
 
-            © 2026 Abdul Majid Qazi. All Rights Reserved.
+            <div class="contact-links">
+                <a href="https://github.com/abdulmajidqazi" target="_blank" rel="noopener">
+                    <span>GitHub</span><span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a href="https://www.linkedin.com/in/abdulmajidqazi/" target="_blank" rel="noopener">
+                    <span>LinkedIn</span><span class="go" aria-hidden="true">↗</span>
+                </a>
+                <!-- Add your email here when you're ready:
+                <a href="mailto:you@example.com"><span>Email</span><span class="go" aria-hidden="true">↗</span></a>
+                -->
+            </div>
+        </section>
 
-        </p>
+    </main>
 
+    <footer class="site-footer">
+        <p>© 2026 Abdul Majid Qazi</p>
+        <p>BS AI Student · Python Developer · AI Enthusiast</p>
     </footer>
 
     <!--================ IMAGE MODAL ================-->
-
-    <div id="imageModal" class="modal">
-
-        <span class="close-modal">
-
-            &times;
-
-        </span>
-
-        <img id="modalImage">
-
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Certificate preview" hidden>
+        <button type="button" class="close-modal" aria-label="Close preview">&times;</button>
+        <figure>
+            <img id="modalImage" alt="">
+            <figcaption id="modalCaption"></figcaption>
+        </figure>
     </div>
 
-    <!--================ BACK TO TOP ================-->
-
-    <button id="backToTop">
-
-        <i class="fas fa-arrow-up"></i>
-
+    <button id="backToTop" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
     </button>
-
-    <!--================ SCROLL PROGRESS ================-->
-
-    <div id="progressBar"></div>
 
 </body>
 
